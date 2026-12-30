@@ -7,9 +7,9 @@ on:
   workflow_call:
     inputs:
       node-version:
-        description: Node.js version to use
+        description: Node.js version to use. The default is the version used for development, so a failure here can be reproduced locally. A server passes the version it runs in production
         type: string
-        default: '22'
+        default: '26'
       script:
         description: npm script to run after install
         type: string

@@ -21,6 +21,8 @@ Copy [`examples/npm-ci.yml`](examples/npm-ci.yml) into a consuming repo's `.gith
       script: ci
 ```
 
+`npm-ci.yml` runs on Node 26 by default (`node-version` input), the version used for development, so a failure on GitHub can be reproduced locally. A server should pass the version it runs in production instead. If a repo has its own `deploy.yml`, set the same version there.
+
 `npm-ci.yml` also caps the job at 20 minutes by default (`timeout-minutes` input). A caller job that `uses:` a reusable workflow isn't allowed to set `timeout-minutes` itself, so the cap has to live here; without it, a hung step (e.g. a Jest worker that never reports back) runs until GitHub's 6-hour default cancels it. A repo whose normal run legitimately takes longer can raise it with `timeout-minutes: 30` under `with:`.
 
 `npm-publish.yml` needs `permissions: contents: read` / `id-token: write` granted explicitly on the calling job (see the example): a called workflow can never receive more permissions than its caller grants, and `id-token: write` (required for OIDC trusted publishing) is never on by default.
